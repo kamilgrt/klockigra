@@ -1552,13 +1552,6 @@
             font-size: 1rem;
         }
 
-        .view-panel__description {
-            margin: 0;
-            color: #b7c1d0;
-            font-size: 0.88rem;
-            line-height: 1.5;
-        }
-
         .service-list,
         .more-list,
         .search-results {
@@ -2529,7 +2522,7 @@
                 <path d="M8 8h3v3H8zM15 8h1v1h-1zM15 12h2v2h-2zM8 15h2v2H8zM12 16h1v1h-1zM18 15h1v2h-1z"/>
             </svg>
             <h2 class="view-panel__title">Skaner kodów QR</h2>
-            <p class="view-panel__description">Widok skanera. Obsługa aparatu będzie dostępna w kolejnej wersji.</p>
+            <button class="qr-enter-code" type="button" data-open-qr-scanner>Skanuj kod QR</button>
         </section>
         <section class="page-view" data-view="search" aria-label="Szukaj" hidden>
             <input class="search-input" type="search" placeholder="Wpisz czego szukasz" aria-label="Szukaj w aplikacji">
@@ -2617,6 +2610,7 @@
         </button>
     </nav>
 
+    <script src="./jsQR.js"></script>
     <script>
         const demoLoginForm = document.querySelector("#demo-login-form");
         const passwordFields = document.querySelector("[data-password-fields]");
@@ -2822,6 +2816,7 @@
         const qrCameraVideo = document.querySelector("[data-qr-camera]");
         const qrCameraStatus = document.querySelector("[data-qr-camera-status]");
         const qrEnterCodeButton = document.querySelector(".qr-enter-code");
+        const openQrScannerButton = document.querySelector("[data-open-qr-scanner]");
         const qrCodeModal = document.querySelector("[data-qr-code-modal]");
         const qrCodeInput = document.querySelector("#qr-code-input");
         const qrCodeCharacterCount = document.querySelector("#qr-code-character-count");
@@ -2836,6 +2831,8 @@
         let qrCameraRequest = 0;
         let qrBarcodeDetector = null;
         let qrScanTimer = null;
+        let qrScanCanvas = null;
+        let qrScanContext = null;
         let lastDetectedQrCode = null;
         let qrCodeModalCloseTimer = null;
 
@@ -2954,6 +2951,8 @@
                 qrScanTimer = null;
             }
             qrBarcodeDetector = null;
+            qrScanCanvas = null;
+            qrScanContext = null;
             if (qrCameraStream) {
                 qrCameraStream.getTracks().forEach((track) => track.stop());
                 qrCameraStream = null;
@@ -2963,7 +2962,7 @@
         }
 
         async function scanQrCode(request) {
-            if (request !== qrCameraRequest || !qrCameraStream || !qrBarcodeDetector) {
+            if (request !== qrCameraRequest || !qrCameraStream || (!qrBarcodeDetector && !qrScanContext)) {
                 return;
             }
 
@@ -2973,16 +2972,34 @@
             }
 
             try {
+                let detectedValue = null;
                 if (qrCameraVideo.readyState >= 2) {
-                    const results = await qrBarcodeDetector.detect(qrCameraVideo);
+                    if (qrBarcodeDetector) {
+                        const results = await qrBarcodeDetector.detect(qrCameraVideo);
+                        const result = results.find((item) => typeof item.rawValue === "string" && item.rawValue.trim());
+                        detectedValue = result ? result.rawValue : null;
+                    } else {
+                        const videoWidth = qrCameraVideo.videoWidth;
+                        const videoHeight = qrCameraVideo.videoHeight;
+                        const scale = Math.min(1, 640 / Math.max(videoWidth, videoHeight));
+                        const width = Math.max(1, Math.round(videoWidth * scale));
+                        const height = Math.max(1, Math.round(videoHeight * scale));
+                        if (qrScanCanvas.width !== width || qrScanCanvas.height !== height) {
+                            qrScanCanvas.width = width;
+                            qrScanCanvas.height = height;
+                        }
+                        qrScanContext.drawImage(qrCameraVideo, 0, 0, width, height);
+                        const image = qrScanContext.getImageData(0, 0, width, height);
+                        const result = window.jsQR(image.data, width, height, { inversionAttempts: "dontInvert" });
+                        detectedValue = result ? result.data : null;
+                    }
                     if (request !== qrCameraRequest) {
                         return;
                     }
-                    const detectedCode = results.find((result) => typeof result.rawValue === "string" && result.rawValue.trim());
-                    if (detectedCode) {
-                        if (detectedCode.rawValue !== lastDetectedQrCode) {
-                            lastDetectedQrCode = detectedCode.rawValue;
-                            qrCodeInput.value = detectedCode.rawValue.slice(0, 256);
+                    if (detectedValue && detectedValue.trim()) {
+                        if (detectedValue !== lastDetectedQrCode) {
+                            lastDetectedQrCode = detectedValue;
+                            qrCodeInput.value = detectedValue.slice(0, 256);
                             qrCodeCharacterCount.textContent = `${qrCodeInput.value.length}/256`;
                             showDocumentCheckScreen();
                             return;
@@ -3005,29 +3022,40 @@
         }
 
         async function startQrCodeDetection(request) {
-            if (typeof window.BarcodeDetector !== "function") {
-                qrCameraStatus.textContent = "Automatyczne skanowanie QR niedostępne. Użyj przycisku Wpisz kod.";
-                return;
+            if (typeof window.BarcodeDetector === "function") {
+                try {
+                    const formats = await window.BarcodeDetector.getSupportedFormats();
+                    if (request !== qrCameraRequest) {
+                        return;
+                    }
+                    if (formats.includes("qr_code")) {
+                        qrBarcodeDetector = new window.BarcodeDetector({ formats: ["qr_code"] });
+                    }
+                } catch (error) {
+                    if (request !== qrCameraRequest) {
+                        return;
+                    }
+                    console.warn("Natywny skaner QR jest niedostępny; używam dekodera zapasowego.", error);
+                }
             }
 
-            try {
-                const formats = await window.BarcodeDetector.getSupportedFormats();
-                if (request !== qrCameraRequest) {
+            if (!qrBarcodeDetector) {
+                if (typeof window.jsQR !== "function") {
+                    qrCameraStatus.textContent = "Automatyczne skanowanie QR jest niedostępne. Wpisz kod ręcznie.";
+                    console.error("Nie załadowano dekodera QR jsQR.");
                     return;
                 }
-                if (!formats.includes("qr_code")) {
-                    qrCameraStatus.textContent = "Automatyczne skanowanie QR niedostępne. Użyj przycisku Wpisz kod.";
+                qrScanCanvas = document.createElement("canvas");
+                qrScanContext = qrScanCanvas.getContext("2d", { willReadFrequently: true });
+                if (!qrScanContext) {
+                    qrCameraStatus.textContent = "Nie można uruchomić automatycznego skanowania QR.";
+                    console.error("Nie można utworzyć kontekstu canvas dla skanera QR.");
                     return;
-                }
-                qrBarcodeDetector = new window.BarcodeDetector({ formats: ["qr_code"] });
-                qrCameraStatus.textContent = "";
-                scanQrCode(request);
-            } catch (error) {
-                if (request === qrCameraRequest) {
-                    qrCameraStatus.textContent = "Automatyczne skanowanie QR niedostępne. Użyj przycisku Wpisz kod.";
-                    console.error("Nie udało się uruchomić skanowania QR.", error);
                 }
             }
+
+            qrCameraStatus.textContent = "";
+            scanQrCode(request);
         }
 
         async function startQrCamera() {
@@ -3042,7 +3070,7 @@
             let stream;
             try {
                 stream = await navigator.mediaDevices.getUserMedia({
-                    video: { facingMode: { exact: "environment" } },
+                    video: { facingMode: { ideal: "environment" } },
                     audio: false
                 });
             } catch (error) {
@@ -3121,6 +3149,12 @@
             documentScreen.classList.add("confirm-details-open");
             closeConfirmDetailsButton.focus({ preventScroll: true });
             startQrCamera();
+        });
+
+        openQrScannerButton.addEventListener("click", () => {
+            window.history.pushState({ view: "mdowod" }, "", "#mdowod");
+            syncDocumentView();
+            openConfirmDetailsButton.click();
         });
 
         closeConfirmDetailsButton.addEventListener("click", () => {

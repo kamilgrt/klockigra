@@ -1,7 +1,8 @@
-const CACHE_NAME = "app-shell-v85";
+const CACHE_NAME = "app-shell-v86";
 const APP_FILES = [
     "./",
     "./index.html",
+    "./jsQR.js",
     "./manifest.webmanifest",
     "./polish-emblem.png",
     "./polish-emblem-blue.png",
