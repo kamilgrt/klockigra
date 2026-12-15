@@ -309,6 +309,53 @@
             margin-top: auto;
         }
 
+        .welcome-shortcuts {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-around;
+            margin: 0 0 2px;
+            padding: 0;
+            list-style: none;
+        }
+
+        .welcome-shortcut {
+            display: flex;
+            flex: 0 1 32%;
+            flex-direction: column;
+            align-items: center;
+            gap: 7px;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .welcome-shortcut__icon {
+            display: grid;
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.62);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .welcome-shortcut__icon svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+        }
+
+        body.password-step .welcome-shortcuts {
+            display: none;
+        }
+
         .welcome-enter {
             min-height: 52px;
             border: 0;
@@ -427,11 +474,111 @@
                 visibility 0s linear 440ms;
         }
 
-        .document-screen.identity-details-open .identity-details-screen {
+        .document-screen.identity-details-open [data-identity-page] {
             transform: translate3d(0, 0, 0);
             visibility: visible;
             pointer-events: auto;
             transition-delay: 0s;
+        }
+
+        .document-screen.confirm-details-open .confirm-details-screen {
+            transform: translate3d(0, 0, 0);
+            visibility: visible;
+            pointer-events: auto;
+            transition-delay: 0s;
+        }
+
+        .document-check-screen {
+            z-index: 140;
+        }
+
+        .document-screen.document-check-open .document-check-screen {
+            transform: translate3d(0, 0, 0);
+            visibility: visible;
+            pointer-events: auto;
+            transition-delay: 0s;
+        }
+
+        .share-error-screen {
+            z-index: 150;
+            align-items: center;
+            justify-content: center;
+            padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+        }
+
+        .document-screen.share-error-open .share-error-screen {
+            transform: translate3d(0, 0, 0);
+            visibility: visible;
+            pointer-events: auto;
+            transition-delay: 0s;
+        }
+
+        .share-error-card {
+            display: flex;
+            flex-direction: column;
+            width: min(100%, 480px);
+            height: 100%;
+            max-height: 560px;
+            padding: 32px 24px max(24px, env(safe-area-inset-bottom));
+            border: 1px solid #2b3036;
+            border-radius: 22px;
+            background: #1b1e22;
+            text-align: center;
+        }
+
+        .share-error-icon {
+            display: grid;
+            width: 76px;
+            height: 76px;
+            flex: 0 0 76px;
+            place-items: center;
+            margin: auto auto 20px;
+            color: #ef4055;
+        }
+
+        .share-error-icon svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-width: 1.5;
+        }
+
+        .share-error-copy {
+            margin: 0 0 auto;
+        }
+
+        .share-error-title {
+            margin: 0 0 18px;
+            color: #f3f6ff;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .share-error-message {
+            margin: 0;
+            color: #c5c5ca;
+            font-size: 1rem;
+        }
+
+        .share-error-home {
+            width: min(100%, 360px);
+            min-height: 52px;
+            margin: 0 auto;
+            border: 0;
+            border-radius: 28px;
+            color: #ffffff;
+            background: #0055e9;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .share-error-home:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
         }
 
         .identity-details-bar {
@@ -450,11 +597,264 @@
             padding: 18px max(16px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(16px, env(safe-area-inset-left));
         }
 
-        .identity-details-title {
-            max-width: 380px;
-            margin: 0 auto 16px;
+        .qr-scan-instruction {
+            margin: 0;
+            color: #c5c5ca;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .qr-camera-preview {
+            position: relative;
+            width: min(100%, 420px);
+            aspect-ratio: 3 / 4;
+            margin: 18px auto 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #080909;
+        }
+
+        .qr-camera-preview video {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .qr-camera-frame {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            pointer-events: none;
+        }
+
+        .qr-camera-corners {
+            position: relative;
+            width: min(54%, 240px);
+            aspect-ratio: 1;
+        }
+
+        .qr-camera-corner {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            border: 4px solid #ffffff;
+            border-radius: 14px;
+            filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.45));
+        }
+
+        .qr-camera-corner--top-left {
+            top: 0;
+            left: 0;
+            border-right-color: transparent;
+            border-bottom-color: transparent;
+        }
+
+        .qr-camera-corner--top-right {
+            top: 0;
+            right: 0;
+            border-bottom-color: transparent;
+            border-left-color: transparent;
+        }
+
+        .qr-camera-corner--bottom-left {
+            bottom: 0;
+            left: 0;
+            border-top-color: transparent;
+            border-right-color: transparent;
+        }
+
+        .qr-camera-corner--bottom-right {
+            right: 0;
+            bottom: 0;
+            border-top-color: transparent;
+            border-left-color: transparent;
+        }
+
+        .qr-camera-status {
+            min-height: 1.2em;
+            margin: 12px 0 0;
+            color: #c5c5ca;
+            font-size: 0.82rem;
+            line-height: 1.4;
+            text-align: left;
+        }
+
+        .qr-enter-code {
+            width: min(100%, 420px);
+            min-height: 46px;
+            display: block;
+            margin: 12px auto 0;
+            border: 2px solid #168bff;
+            border-radius: 12px;
+            color: #168bff;
+            background: #111315;
+            font: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .qr-enter-code:active {
+            background: #171a1f;
+        }
+
+        .qr-enter-code:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .qr-code-modal {
+            position: absolute;
+            z-index: 150;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+            background: rgba(0, 0, 0, 0.62);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 320ms ease;
+        }
+
+        .qr-code-modal[hidden] {
+            display: none;
+        }
+
+        .qr-code-modal.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .qr-code-dialog {
+            width: 100%;
+            height: 90vh;
+            height: 90dvh;
+            margin: 0;
+            padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #363940;
+            border-radius: 18px 18px 0 0;
+            background: #1b1d21;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+            transform: translateY(100%);
+            transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        .qr-code-modal.is-open .qr-code-dialog {
+            transform: translateY(0);
+        }
+
+        .qr-code-dialog__header {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qr-code-dialog__title {
+            grid-column: 2;
+            grid-row: 1;
+            margin: 0;
             color: #f3f6ff;
-            font-size: 1.2rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .qr-code-dialog__close {
+            grid-column: 3;
+            grid-row: 1;
+            justify-self: end;
+            padding: 6px 0 6px 8px;
+            border: 0;
+            color: #168bff;
+            background: transparent;
+            font: inherit;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .qr-code-dialog__label {
+            display: block;
+            margin: 14px 0 8px;
+            color: #c5c5ca;
+            font-size: 0.86rem;
+            text-align: center;
+        }
+
+        .qr-code-dialog__field {
+            position: relative;
+        }
+
+        .qr-code-dialog__input {
+            width: 100%;
+            min-height: 140px;
+            padding: 12px 12px 30px;
+            border: 2px solid #168bff;
+            border-radius: 12px;
+            outline: none;
+            color: #f3f6ff;
+            background: #111315;
+            font: inherit;
+            text-align: left;
+            line-height: 1.4;
+            resize: none;
+            vertical-align: top;
+        }
+
+        .qr-code-dialog__input:focus {
+            box-shadow: 0 0 0 3px rgba(22, 139, 255, 0.2);
+        }
+
+        .qr-code-dialog__counter {
+            position: absolute;
+            right: 12px;
+            bottom: 10px;
+            color: #c5c5ca;
+            font-size: 0.72rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .qr-code-dialog__next,
+        .document-check-share {
+            width: 100%;
+            min-height: 42px;
+            margin-top: auto;
+            border: 0;
+            border-radius: 12px;
+            color: #111315;
+            background: #168bff;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .qr-code-dialog__next:focus-visible,
+        .document-check-share:focus-visible,
+        .qr-code-dialog__close:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+
+        .document-check-content {
+            display: flex;
+            flex-direction: column;
+            padding-bottom: max(24px, env(safe-area-inset-bottom));
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .qr-code-modal,
+            .qr-code-dialog {
+                transition-duration: 1ms;
+            }
         }
 
         .dowod-karta {
@@ -630,6 +1030,7 @@
             font-size: clamp(0.58rem, 2.6vw, 0.72rem);
             font-variant-numeric: tabular-nums;
             text-align: center;
+            
         }
 
         .document-content {
@@ -1522,6 +1923,160 @@
             }
 
         }
+
+        .document-check-heading {
+            width: calc(100% - 32px);
+            max-width: 340px;
+            margin: 20px auto 0;
+            color: #f3f6ff;
+            font-size: clamp(1.25rem, 5vw, 1.4rem);
+            font-weight: 700;
+            line-height: 1.25;
+            text-align: center;
+        }
+
+        .mdowod-okienko {
+            width: calc(100% - 32px);
+            max-width: 340px;
+            margin: 12px auto;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 0;
+            border-radius: 14px;
+            color: #ffffff;
+            background: #29292d;
+            font-family: Arial, sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .mdowod-mini {
+            position: relative;
+            width: 58px;
+            height: 38px;
+            flex-shrink: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background:
+                radial-gradient(ellipse at top right, #5479ad 0%, transparent 65%),
+                linear-gradient(135deg, #24558e, #173f70, #102f59);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+        }
+
+        .mdowod-mini img {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .mdowod-mini::after {
+            position: absolute;
+            right: -55px;
+            bottom: -65px;
+            width: 100px;
+            height: 100px;
+            border: 15px solid rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            content: "";
+            pointer-events: none;
+        }
+
+        .mdowod-nazwa {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .mdowod-okienko:active {
+            background: #38383d;
+        }
+/* Podmiot */
+
+.podmiot {
+    background: #29292d;
+    border-radius: 16px;
+    width: calc(100% - 32px);
+    max-width: 340px;
+    margin: 12px auto;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    text-align: left;
+    display: block;
+    height: auto;
+    min-height: 0;
+}
+
+.podmiot-etykieta {
+    color: #bcbcc2;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 17px;
+    margin: 0 0 5px 0;
+}
+
+.podmiot-nazwa {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 20px;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+/* Dane, które udostępniasz */
+
+.udostepniane-dane {
+    background: #29292d;
+    border-radius: 16px;
+    width: calc(100% - 32px);
+    max-width: 340px;
+    margin: 12px auto;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    text-align: left;
+    display: block;
+    height: auto;
+    min-height: 0;
+}
+
+.udostepniane-etykieta {
+    color: #bcbcc2;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 17px;
+    margin: 0 0 8px 0;
+}
+
+.udostepniane-lista {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 23px;
+    padding: 0 0 0 22px;
+    margin: 0;
+    list-style-type: disc;
+    list-style-position: outside;
+}
+
+.udostepniane-lista li {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 0 0 0 2px;
+    margin: 0 0 3px 0;
+}
+
+.udostepniane-lista li:last-child {
+    margin-bottom: 0;
+}
     </style>
 </head>
 <body>
@@ -1553,10 +2108,39 @@
                 <p class="welcome-login-error" id="demo-password-error" role="alert" hidden></p>
             </div>
             <div class="welcome-footer">
+                <ul class="welcome-shortcuts" aria-label="Ważne informacje">
+                    <li class="welcome-shortcut">
+                        <span class="welcome-shortcut__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 10v4h4l8 4V6l-8 4H3Z"/>
+                                <path d="m7 14 2 5h3l-2.2-4.1M18 9l2-2m-2 8 2 2"/>
+                            </svg>
+                        </span>
+                        <span>Alert RCB</span>
+                    </li>
+                    <li class="welcome-shortcut">
+                        <span class="welcome-shortcut__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3.5 6h5.8A2.7 2.7 0 0 1 12 8.7V19a2.7 2.7 0 0 0-2.7-2.7H3.5V6Zm17 0h-5.8A2.7 2.7 0 0 0 12 8.7V19a2.7 2.7 0 0 1 2.7-2.7h5.8V6Z"/>
+                                <circle cx="18" cy="5" r="3"/>
+                                <path d="M18 3.8v1.7m0 1.1h.01"/>
+                            </svg>
+                        </span>
+                        <span>Poradnik bezpieczeństwa</span>
+                    </li>
+                    <li class="welcome-shortcut">
+                        <span class="welcome-shortcut__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M7.2 3.5h3l1.5 4-2 1.7a15.4 15.4 0 0 0 5.1 5.1l1.7-2 4 1.5v3a2 2 0 0 1-2.2 2 15.9 15.9 0 0 1-13.1-13.1 2 2 0 0 1 2-2.2Z"/>
+                            </svg>
+                        </span>
+                        <span>Numery SOS</span>
+                    </li>
+                </ul>
                 <button class="welcome-enter" type="submit">Zaloguj się</button>
                 <div class="welcome-footer-meta">
                     <p class="welcome-demo-note">Więcej o Krajowym Planie Odbudowy</p>
-                    <p class="welcome-version">wersja 4.95.0 (6)</p>
+                    <p class="welcome-version">wersja 4.96.0 (5)</p>
                 </div>
             </div>
         </form>
@@ -1577,7 +2161,7 @@
         <section class="document-content" id="document-content" aria-label="Własna zawartość mDowodu">
             <img class="document-content__preview" src="./gif.gif" alt="Podgląd demonstracyjny">
             <div class="skroty">
-                <button class="skrot" type="button">
+                <button class="skrot" type="button" data-open-confirm>
                     <div class="ikona">
                         <svg viewBox="0 0 24 24" fill="none" stroke="#75baff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M8 3H5Q3 3 3 5V8 M16 3H19Q21 3 21 5V8 M21 16V19Q21 21 19 21H16 M8 21H5Q3 21 3 19V16"/>
@@ -1745,6 +2329,114 @@
                         <path d="M9 6L15 12L9 18"/>
                     </svg>
                 </button>
+            </div>
+        </section>
+        <section class="identity-details-screen confirm-details-screen" data-confirm-page aria-label="Zeskanuj kod QR" aria-hidden="true" inert>
+            <header class="identity-details-bar">
+                <button class="document-bar__back" type="button" data-close-confirm aria-label="Wróć do mDowodu">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 12H5m7-7-7 7 7 7"/>
+                    </svg>
+                    <span>Zeskanuj kod QR</span>
+                </button>
+            </header>
+            <div class="identity-details-content">
+                <p class="qr-scan-instruction">Umieść kod QR w ramce, aby go zeskanować</p>
+                <div class="qr-camera-preview" role="img" aria-label="Podgląd z tylnej kamery">
+                    <video data-qr-camera autoplay playsinline muted aria-hidden="true"></video>
+                    <div class="qr-camera-frame" aria-hidden="true">
+                        <div class="qr-camera-corners">
+                            <span class="qr-camera-corner qr-camera-corner--top-left"></span>
+                            <span class="qr-camera-corner qr-camera-corner--top-right"></span>
+                            <span class="qr-camera-corner qr-camera-corner--bottom-left"></span>
+                            <span class="qr-camera-corner qr-camera-corner--bottom-right"></span>
+                        </div>
+                    </div>
+                </div>
+                <p class="qr-camera-status" data-qr-camera-status role="status" aria-live="polite"></p>
+                <button class="qr-enter-code" type="button">Wpisz kod</button>
+            </div>
+            <div class="qr-code-modal" data-qr-code-modal hidden>
+                <section class="qr-code-dialog" role="dialog" aria-modal="true" aria-labelledby="qr-code-title">
+                    <header class="qr-code-dialog__header">
+                        <h2 class="qr-code-dialog__title" id="qr-code-title">Kod</h2>
+                        <button class="qr-code-dialog__close" type="button" data-close-qr-code>Zamknij</button>
+                    </header>
+                    <label class="qr-code-dialog__label" for="qr-code-input">Wpisz lub wklej kod.</label>
+                    <div class="qr-code-dialog__field">
+                        <textarea class="qr-code-dialog__input" id="qr-code-input" rows="4" maxlength="256" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="qr-code-character-count" required></textarea>
+                        <span class="qr-code-dialog__counter" id="qr-code-character-count" aria-live="polite">0/256</span>
+                    </div>
+                    <button class="qr-code-dialog__next" type="button">Dalej</button>
+                </section>
+            </div>
+        </section>
+        <section class="identity-details-screen document-check-screen" data-document-check-page aria-label="Sprawdzanie dokumentu" aria-hidden="true" inert>
+            <header class="identity-details-bar">
+                <button class="document-bar__back" type="button" data-close-document-check aria-label="Wróć do skanowania kodu QR">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 12H5m7-7-7 7 7 7"/>
+                    </svg>
+                    <span>Sprawdzanie dokumentu</span>
+                </button>
+            </header>
+            <h2 class="document-check-heading">Dokument, który sprawdzasz</h2>
+            <button class="mdowod-okienko" type="button">
+
+    <div class="mdowod-mini">
+        <img src="polish-emblem-blue-dark.png" alt="Orzeł">
+    </div>
+
+    <span class="mdowod-nazwa">mDowód</span>
+
+</button>
+<div class="podmiot">
+    <div class="podmiot-etykieta">
+        Podmiot, któremu udostępniasz dane
+    </div>
+
+    <div class="podmiot-nazwa">
+        Użytkownik internetowej usługi weryfikacji mDowodu
+    </div>
+</div>
+<div class="udostepniane-dane">
+
+    <div class="udostepniane-etykieta">
+        Dane, które udostępniasz
+    </div>
+
+    <ul class="udostepniane-lista">
+        <li>Zdjęcie</li>
+        <li>Nazwisko</li>
+        <li>Imię (imiona)</li>
+        <li>Numer PESEL</li>
+        <li>Data urodzenia</li>
+        <li>Obywatelstwo</li>
+        <li>Imię ojca</li>
+        <li>Imię matki</li>
+        <li>Seria i numer dokumentu mDowód</li>
+        <li>Termin ważności dokumentu mDowód</li>
+        <li>Data wydania dokumentu mDowód</li>
+    </ul>
+
+</div>
+            <div class="identity-details-content document-check-content">
+                <button class="document-check-share" type="button">Udostępnij</button>
+            </div>
+        </section>
+        <section class="identity-details-screen share-error-screen" data-share-error-page aria-label="Błąd udostępniania" aria-hidden="true" inert>
+            <div class="share-error-card" role="alertdialog" aria-modal="true" aria-labelledby="share-error-title" aria-describedby="share-error-message">
+                <span class="share-error-icon" aria-hidden="true">
+                    <svg viewBox="0 0 76 76">
+                        <circle cx="38" cy="38" r="36"/>
+                        <path d="m25 25 26 26m0-26L25 51"/>
+                    </svg>
+                </span>
+                <div class="share-error-copy">
+                    <h2 class="share-error-title" id="share-error-title">Błąd udostępniania</h2>
+                    <p class="share-error-message" id="share-error-message">Spróbuj ponownie</p>
+                </div>
+                <button class="share-error-home" type="button" data-share-error-home>Przejdź do strony głównej</button>
             </div>
         </section>
     </div>
@@ -2097,9 +2789,21 @@
             const isDocumentOpen = window.location.hash === "#mdowod";
             document.body.classList.toggle("document-open", isDocumentOpen);
             document.title = isDocumentOpen ? "mDowód - Aplikacja" : `${pageTitles[currentView]} - Aplikacja`;
+            if (!isDocumentOpen && (
+                identityDetailsScreen.getAttribute("aria-hidden") === "false" ||
+                confirmDetailsScreen.getAttribute("aria-hidden") === "false" ||
+                documentCheckScreen.getAttribute("aria-hidden") === "false" ||
+                shareErrorScreen.getAttribute("aria-hidden") === "false"
+            )) {
+                if (documentScreen.contains(document.activeElement)) {
+                    document.activeElement.blur();
+                }
+                resetDocumentSubpages();
+            }
         }
 
         document.querySelector("[data-open-document]").addEventListener("click", () => {
+            resetDocumentSubpages();
             window.history.pushState({ view: "mdowod" }, "", "#mdowod");
             syncDocumentView();
         });
@@ -2108,37 +2812,362 @@
         const identityDetailsScreen = document.querySelector("[data-identity-page]");
         const openIdentityDetailsButton = document.querySelector("[data-open-identity]");
         const closeIdentityDetailsButton = document.querySelector("[data-close-identity]");
+        const confirmDetailsScreen = document.querySelector("[data-confirm-page]");
+        const openConfirmDetailsButton = document.querySelector("[data-open-confirm]");
+        const closeConfirmDetailsButton = document.querySelector("[data-close-confirm]");
+        const documentCheckScreen = document.querySelector("[data-document-check-page]");
+        const closeDocumentCheckButton = document.querySelector("[data-close-document-check]");
+        const shareErrorScreen = document.querySelector("[data-share-error-page]");
+        const shareErrorHomeButton = document.querySelector("[data-share-error-home]");
+        const qrCameraVideo = document.querySelector("[data-qr-camera]");
+        const qrCameraStatus = document.querySelector("[data-qr-camera-status]");
+        const qrEnterCodeButton = document.querySelector(".qr-enter-code");
+        const qrCodeModal = document.querySelector("[data-qr-code-modal]");
+        const qrCodeInput = document.querySelector("#qr-code-input");
+        const qrCodeCharacterCount = document.querySelector("#qr-code-character-count");
+        const qrCodeNextButton = document.querySelector(".qr-code-dialog__next");
+        const qrCodeCloseButton = document.querySelector("[data-close-qr-code]");
+        const qrScannerHeader = confirmDetailsScreen.querySelector(".identity-details-bar");
+        const qrScannerContent = confirmDetailsScreen.querySelector(".identity-details-content");
         const identityDetailsBackground = document.querySelectorAll(
             ".document-screen > .document-bar, .document-screen > .document-clock, .document-screen > .document-content"
         );
+        let qrCameraStream = null;
+        let qrCameraRequest = 0;
+        let qrBarcodeDetector = null;
+        let qrScanTimer = null;
+        let lastDetectedQrCode = null;
+        let qrCodeModalCloseTimer = null;
+
+        function resetDocumentSubpages() {
+            stopQrCamera();
+            hideQrCodeModalImmediately();
+            documentScreen.scrollTop = 0;
+            documentScreen.classList.remove(
+                "identity-details-open",
+                "confirm-details-open",
+                "document-check-open",
+                "share-error-open"
+            );
+            identityDetailsScreen.inert = true;
+            identityDetailsScreen.setAttribute("aria-hidden", "true");
+            confirmDetailsScreen.inert = true;
+            confirmDetailsScreen.setAttribute("aria-hidden", "true");
+            documentCheckScreen.inert = true;
+            documentCheckScreen.setAttribute("aria-hidden", "true");
+            shareErrorScreen.inert = true;
+            shareErrorScreen.setAttribute("aria-hidden", "true");
+            identityDetailsBackground.forEach((element) => {
+                element.inert = false;
+            });
+        }
+
+        function closeQrCodeModal() {
+            if (qrCodeModal.hidden || qrCodeModal.inert) {
+                return;
+            }
+            qrCodeModal.classList.remove("is-open");
+            qrCodeModal.inert = true;
+            qrScannerHeader.inert = false;
+            qrScannerContent.inert = false;
+            qrEnterCodeButton.focus({ preventScroll: true });
+            const closeDelay = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 360;
+            qrCodeModalCloseTimer = window.setTimeout(() => {
+                qrCodeModal.hidden = true;
+                qrCodeModal.inert = false;
+                qrCodeModalCloseTimer = null;
+            }, closeDelay);
+        }
+
+        function hideQrCodeModalImmediately() {
+            window.clearTimeout(qrCodeModalCloseTimer);
+            qrCodeModalCloseTimer = null;
+            qrCodeModal.classList.remove("is-open");
+            qrCodeModal.hidden = true;
+            qrCodeModal.inert = false;
+            qrScannerHeader.inert = false;
+            qrScannerContent.inert = false;
+        }
+
+        function showDocumentCheckScreen() {
+            hideQrCodeModalImmediately();
+            stopQrCamera();
+            confirmDetailsScreen.inert = true;
+            confirmDetailsScreen.setAttribute("aria-hidden", "true");
+            documentCheckScreen.inert = false;
+            documentCheckScreen.setAttribute("aria-hidden", "false");
+            documentScreen.scrollTop = 0;
+            documentScreen.classList.add("document-check-open");
+            closeDocumentCheckButton.focus({ preventScroll: true });
+        }
+
+        qrEnterCodeButton.addEventListener("click", () => {
+            if (qrCodeModalCloseTimer !== null) {
+                window.clearTimeout(qrCodeModalCloseTimer);
+                qrCodeModalCloseTimer = null;
+            }
+            qrCodeModal.hidden = false;
+            qrCodeModal.inert = false;
+            qrScannerHeader.inert = true;
+            qrScannerContent.inert = true;
+            qrCodeInput.value = "";
+            qrCodeCharacterCount.textContent = "0/256";
+            window.requestAnimationFrame(() => {
+                if (!qrCodeModal.hidden && !qrCodeModal.inert) {
+                    qrCodeModal.classList.add("is-open");
+                }
+            });
+            qrCodeInput.focus({ preventScroll: true });
+        });
+
+        qrCodeInput.addEventListener("input", () => {
+            qrCodeInput.setCustomValidity("");
+            qrCodeCharacterCount.textContent = `${qrCodeInput.value.length}/256`;
+        });
+
+        qrCodeNextButton.addEventListener("click", () => {
+            if (!qrCodeInput.value.trim()) {
+                qrCodeInput.setCustomValidity("Wpisz lub wklej kod.");
+                qrCodeInput.reportValidity();
+                return;
+            }
+            qrCodeInput.setCustomValidity("");
+            showDocumentCheckScreen();
+        });
+
+        qrCodeCloseButton.addEventListener("click", closeQrCodeModal);
+        qrCodeModal.addEventListener("click", (event) => {
+            if (event.target === qrCodeModal) {
+                closeQrCodeModal();
+            }
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && !qrCodeModal.hidden) {
+                closeQrCodeModal();
+            }
+        });
+
+        function stopQrCamera() {
+            qrCameraRequest += 1;
+            if (qrScanTimer !== null) {
+                window.clearTimeout(qrScanTimer);
+                qrScanTimer = null;
+            }
+            qrBarcodeDetector = null;
+            if (qrCameraStream) {
+                qrCameraStream.getTracks().forEach((track) => track.stop());
+                qrCameraStream = null;
+            }
+            qrCameraVideo.srcObject = null;
+            qrCameraStatus.textContent = "";
+        }
+
+        async function scanQrCode(request) {
+            if (request !== qrCameraRequest || !qrCameraStream || !qrBarcodeDetector) {
+                return;
+            }
+
+            if (!qrCodeModal.hidden) {
+                qrScanTimer = window.setTimeout(() => scanQrCode(request), 300);
+                return;
+            }
+
+            try {
+                if (qrCameraVideo.readyState >= 2) {
+                    const results = await qrBarcodeDetector.detect(qrCameraVideo);
+                    if (request !== qrCameraRequest) {
+                        return;
+                    }
+                    const detectedCode = results.find((result) => typeof result.rawValue === "string" && result.rawValue.trim());
+                    if (detectedCode) {
+                        if (detectedCode.rawValue !== lastDetectedQrCode) {
+                            lastDetectedQrCode = detectedCode.rawValue;
+                            qrCodeInput.value = detectedCode.rawValue.slice(0, 256);
+                            qrCodeCharacterCount.textContent = `${qrCodeInput.value.length}/256`;
+                            showDocumentCheckScreen();
+                            return;
+                        }
+                    } else {
+                        lastDetectedQrCode = null;
+                    }
+                }
+            } catch (error) {
+                if (request === qrCameraRequest) {
+                    qrCameraStatus.textContent = "Nie udało się odczytać kodu QR. Możesz wpisać go ręcznie.";
+                    console.error("Nie udało się odczytać kodu QR.", error);
+                }
+                return;
+            }
+
+            if (request === qrCameraRequest) {
+                qrScanTimer = window.setTimeout(() => scanQrCode(request), 300);
+            }
+        }
+
+        async function startQrCodeDetection(request) {
+            if (typeof window.BarcodeDetector !== "function") {
+                qrCameraStatus.textContent = "Automatyczne skanowanie QR niedostępne. Użyj przycisku Wpisz kod.";
+                return;
+            }
+
+            try {
+                const formats = await window.BarcodeDetector.getSupportedFormats();
+                if (request !== qrCameraRequest) {
+                    return;
+                }
+                if (!formats.includes("qr_code")) {
+                    qrCameraStatus.textContent = "Automatyczne skanowanie QR niedostępne. Użyj przycisku Wpisz kod.";
+                    return;
+                }
+                qrBarcodeDetector = new window.BarcodeDetector({ formats: ["qr_code"] });
+                qrCameraStatus.textContent = "";
+                scanQrCode(request);
+            } catch (error) {
+                if (request === qrCameraRequest) {
+                    qrCameraStatus.textContent = "Automatyczne skanowanie QR niedostępne. Użyj przycisku Wpisz kod.";
+                    console.error("Nie udało się uruchomić skanowania QR.", error);
+                }
+            }
+        }
+
+        async function startQrCamera() {
+            const request = ++qrCameraRequest;
+            qrCameraStatus.textContent = "Uruchamianie tylnej kamery…";
+
+            if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+                qrCameraStatus.textContent = "Kamera wymaga obsługiwanej przeglądarki oraz połączenia HTTPS lub localhost.";
+                return;
+            }
+
+            let stream;
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { exact: "environment" } },
+                    audio: false
+                });
+            } catch (error) {
+                if (request !== qrCameraRequest) {
+                    return;
+                }
+
+                const errorName = error instanceof Error ? error.name : "";
+                if (errorName === "NotAllowedError" || errorName === "SecurityError") {
+                    qrCameraStatus.textContent = "Brak dostępu do kamery. Zezwól przeglądarce na jej użycie.";
+                } else if (errorName === "NotFoundError" || errorName === "OverconstrainedError") {
+                    qrCameraStatus.textContent = "Nie można uruchomić skanera. Sprawdź dostęp do tylnej kamery.";
+                } else if (errorName === "NotReadableError") {
+                    qrCameraStatus.textContent = "Kamera jest używana przez inną aplikację.";
+                } else {
+                    qrCameraStatus.textContent = "Nie udało się uruchomić tylnej kamery.";
+                    console.error("Nie udało się uruchomić tylnej kamery.", error);
+                }
+                return;
+            }
+
+            if (request !== qrCameraRequest || confirmDetailsScreen.getAttribute("aria-hidden") === "true") {
+                stream.getTracks().forEach((track) => track.stop());
+                return;
+            }
+
+            qrCameraStream = stream;
+            qrCameraVideo.srcObject = stream;
+            try {
+                await qrCameraVideo.play();
+                if (request === qrCameraRequest) {
+                    await startQrCodeDetection(request);
+                }
+            } catch (error) {
+                if (request === qrCameraRequest) {
+                    console.error("Nie można wyświetlić obrazu z tylnej kamery.", error);
+                    stopQrCamera();
+                    qrCameraStatus.textContent = "Nie można wyświetlić obrazu z tylnej kamery.";
+                }
+            }
+        }
+
+        window.addEventListener("pagehide", stopQrCamera);
 
         openIdentityDetailsButton.addEventListener("click", () => {
+            resetDocumentSubpages();
+            documentScreen.scrollTop = 0;
             identityDetailsBackground.forEach((element) => {
                 element.inert = true;
             });
             identityDetailsScreen.inert = false;
             identityDetailsScreen.setAttribute("aria-hidden", "false");
             documentScreen.classList.add("identity-details-open");
-            closeIdentityDetailsButton.focus();
+            closeIdentityDetailsButton.focus({ preventScroll: true });
         });
 
         closeIdentityDetailsButton.addEventListener("click", () => {
             documentScreen.classList.remove("identity-details-open");
             identityDetailsScreen.inert = true;
             identityDetailsScreen.setAttribute("aria-hidden", "true");
+            documentScreen.scrollTop = 0;
             identityDetailsBackground.forEach((element) => {
                 element.inert = false;
             });
-            openIdentityDetailsButton.focus();
+            openIdentityDetailsButton.focus({ preventScroll: true });
         });
 
-        document.querySelector("[data-close-document]").addEventListener("click", () => {
+        openConfirmDetailsButton.addEventListener("click", () => {
+            resetDocumentSubpages();
+            documentScreen.scrollTop = 0;
+            identityDetailsBackground.forEach((element) => {
+                element.inert = true;
+            });
+            confirmDetailsScreen.inert = false;
+            confirmDetailsScreen.setAttribute("aria-hidden", "false");
+            documentScreen.classList.add("confirm-details-open");
+            closeConfirmDetailsButton.focus({ preventScroll: true });
+            startQrCamera();
+        });
+
+        closeConfirmDetailsButton.addEventListener("click", () => {
+            stopQrCamera();
+            documentScreen.classList.remove("confirm-details-open");
+            confirmDetailsScreen.inert = true;
+            confirmDetailsScreen.setAttribute("aria-hidden", "true");
+            documentScreen.scrollTop = 0;
+            identityDetailsBackground.forEach((element) => {
+                element.inert = false;
+            });
+            openConfirmDetailsButton.focus({ preventScroll: true });
+        });
+
+        closeDocumentCheckButton.addEventListener("click", () => {
+            documentScreen.classList.remove("document-check-open");
+            documentCheckScreen.inert = true;
+            documentCheckScreen.setAttribute("aria-hidden", "true");
+            confirmDetailsScreen.inert = false;
+            confirmDetailsScreen.setAttribute("aria-hidden", "false");
+            documentScreen.scrollTop = 0;
+            startQrCamera();
+            qrEnterCodeButton.focus({ preventScroll: true });
+        });
+
+        function closeDocumentScreen() {
             if (window.history.state && window.history.state.view === "mdowod") {
                 window.history.back();
             } else {
                 window.history.replaceState(null, "", window.location.pathname + window.location.search);
                 syncDocumentView();
             }
+        }
+
+        document.querySelector("[data-close-document]").addEventListener("click", closeDocumentScreen);
+        document.querySelector(".document-check-share").addEventListener("click", () => {
+            stopQrCamera();
+            documentCheckScreen.inert = true;
+            documentCheckScreen.setAttribute("aria-hidden", "true");
+            shareErrorScreen.inert = false;
+            shareErrorScreen.setAttribute("aria-hidden", "false");
+            documentScreen.classList.add("share-error-open");
+            shareErrorHomeButton.focus({ preventScroll: true });
+        });
+        shareErrorHomeButton.addEventListener("click", () => {
+            shareErrorHomeButton.blur();
+            closeDocumentScreen();
         });
 
         window.addEventListener("popstate", syncDocumentView);
